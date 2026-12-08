@@ -1,0 +1,5 @@
+{
+  "command.onlytp.usage": "Usage: /%s <target>",
+  "command.onlytp.self": "You are already standing at your own position.",
+  "command.onlytp.success": "Teleported to %s"
+}

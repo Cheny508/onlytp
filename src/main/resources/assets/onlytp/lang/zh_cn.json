@@ -1,0 +1,5 @@
+{
+  "command.onlytp.usage": "用法：/%s <目标玩家>",
+  "command.onlytp.self": "你已经站在自己的位置上，无需传送。",
+  "command.onlytp.success": "已传送到 %s 的位置。"
+}
