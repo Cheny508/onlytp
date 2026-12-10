@@ -1,0 +1,12 @@
+{
+    "command.onlytp.player_only": "Only players can use this command",
+    "command.onlytp.invalid_position": "Invalid position",
+    "command.onlytp.dimension_not_found": "Dimension not found: %s",
+    "command.onlytp.cancelled": "Teleport was cancelled",
+    "command.onlytp.disabled": "onlyTP features are disabled for you",
+    "command.onlytp.tpp.success": "Teleported to %s",
+    "command.onlytp.manage.on": "Enabled onlyTP features for %s",
+    "command.onlytp.manage.off": "Disabled onlyTP features for %s",
+    "command.onlytp.success": "Teleported to %1$s %2$s %3$s in %4$s",
+    "command.onlytp.failed": "Teleport failed, see server log"
+}

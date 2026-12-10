@@ -1,6 +1,8 @@
 package com.onlytp.mod.command;
 
 
+import java.math.BigDecimal;
+
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
@@ -21,11 +23,14 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 
-import net.minecraft.world.level.Level;
 
 
+public final class OTPCommand {
 
-public class OTPCommand {
+
+    private OTPCommand(){
+
+    }
 
 
 
@@ -133,7 +138,6 @@ public class OTPCommand {
 
                                                                                                     ResourceLocationArgument
                                                                                                             .getId(ctx,"dimension")
-                                                                                                            .toString()
 
                                                                                             );
 
@@ -166,7 +170,7 @@ public class OTPCommand {
             double y,
             double z,
 
-            String dimension
+            ResourceLocation dimension
 
     ){
 
@@ -176,8 +180,8 @@ public class OTPCommand {
 
 
             source.sendFailure(
-                    Component.literal(
-                            "Only player can use this command"
+                    Component.translatable(
+                            "command.onlytp.player_only"
                     )
             );
 
@@ -188,126 +192,107 @@ public class OTPCommand {
 
 
 
-        try{
-
-
-
-
-            ServerLevel targetLevel;
-
-
-// 没输入维度，使用玩家当前维度
-            if(dimension == null){
-
-
-                targetLevel = player.serverLevel();
-
-
-            }
-
-            else {
-
-
-                ResourceLocation location =
-                        new ResourceLocation(dimension);
-
-
-                ResourceKey<Level> key =
-                        ResourceKey.create(
-                                Registries.DIMENSION,
-                                location
-                        );
-
-
-                targetLevel =
-                        player.server.getLevel(key);
-
-
-
-                if(targetLevel == null){
-
-                    source.sendFailure(
-                            Component.literal(
-                                    "Dimension not found: "
-                                            + dimension
-                            )
-                    );
-
-                    return 0;
-
-                }
-
-            }
-
-
-
-
-
-            if(player.serverLevel() != targetLevel){
-
-
-                player.teleportTo(
-                        targetLevel,
-                        x,
-                        y,
-                        z,
-                        player.getYRot(),
-                        player.getXRot()
-                );
-
-
-            }
-            else{
-
-
-                player.connection.teleport(
-                        x,
-                        y,
-                        z,
-                        player.getYRot(),
-                        player.getXRot()
-                );
-
-
-            }
-
-
-
-            source.sendSuccess(
-
-                    ()->Component.literal(
-
-                            "Teleport success: "
-                                    +x+" "
-                                    +y+" "
-                                    +z
-
-                    ),
-
-                    false
-
-            );
-
-
-            return 1;
-
-
-
-        }catch(Exception e){
+        // 被管理员禁用后不允许使用模组功能
+        if(!ModState.isEnabled(player)){
 
 
             source.sendFailure(
-
-                    Component.literal(
-                            "Invalid coordinate"
+                    Component.translatable(
+                            "command.onlytp.disabled"
                     )
-
             );
-
 
             return 0;
 
         }
+
+
+
+
+
+        ServerLevel targetLevel;
+
+
+        // 没输入维度，使用玩家当前维度
+        if(dimension == null){
+
+
+            targetLevel = player.serverLevel();
+
+
+        }
+        else {
+
+
+            targetLevel =
+                    player.server.getLevel(
+                            ResourceKey.create(
+                                    Registries.DIMENSION,
+                                    dimension
+                            )
+                    );
+
+
+            if(targetLevel == null){
+
+
+                source.sendFailure(
+                        Component.translatable(
+                                "command.onlytp.dimension_not_found",
+                                dimension.toString()
+                        )
+                );
+
+                return 0;
+
+            }
+
+        }
+
+
+
+
+        Component message =
+                Component.translatable(
+
+                        "command.onlytp.success",
+
+                        format(x),
+                        format(y),
+                        format(z),
+
+                        targetLevel.dimension()
+                                .location()
+                                .toString()
+
+                );
+
+
+
+        return TeleportHelper.teleport(
+                source,
+                player,
+                targetLevel,
+                x,
+                y,
+                z,
+                message
+        ) ? 1 : 0;
+
+
+    }
+
+
+
+
+
+    private static String format(double value){
+
+
+        // 保留输入的小数部分，不做四舍五入
+        return BigDecimal.valueOf(value)
+                .stripTrailingZeros()
+                .toPlainString();
 
 
     }

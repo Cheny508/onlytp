@@ -1,0 +1,12 @@
+{
+    "command.onlytp.player_only": "只有玩家可以使用此命令",
+    "command.onlytp.invalid_position": "坐标无效",
+    "command.onlytp.dimension_not_found": "维度不存在：%s",
+    "command.onlytp.cancelled": "传送已被取消",
+    "command.onlytp.disabled": "管理员已禁用你的 onlyTP 功能",
+    "command.onlytp.tpp.success": "已传送到 %s",
+    "command.onlytp.manage.on": "已为 %s 启用 onlyTP 功能",
+    "command.onlytp.manage.off": "已禁用 %s 的 onlyTP 功能",
+    "command.onlytp.success": "已传送至 %1$s %2$s %3$s（维度：%4$s）",
+    "command.onlytp.failed": "传送失败，请查看服务端日志"
+}
