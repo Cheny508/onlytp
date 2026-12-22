@@ -77,4 +77,4 @@ The jar is generated at `build/libs/onlytp-<version>.jar`.
 
 ## License
 
-MIT License, see [LICENSE](LICENSE).
+MITNC License, see [LICENSE](LICENSE).
