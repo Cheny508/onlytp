@@ -49,7 +49,7 @@
 
 ## 许可证
 
-MIT License，详见 [LICENSE](LICENSE)。
+MITNC License，详见 [LICENSE](LICENSE)。
 
 ---
 
