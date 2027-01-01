@@ -13,6 +13,8 @@ import net.minecraft.core.BlockPos;
 
 import net.minecraft.network.chat.Component;
 
+import net.minecraft.resources.ResourceLocation;
+
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -25,7 +27,7 @@ import net.minecraftforge.event.ForgeEventFactory;
 
 
 /*
- * /otp 与 /tpp 共用的传送执行逻辑
+ * /otp、/tpp、/grave 与 /back 共用的传送执行逻辑
  */
 public final class TeleportHelper {
 
@@ -53,6 +55,49 @@ public final class TeleportHelper {
             Component successMessage
 
     ){
+
+        return teleport(
+                source,
+                player,
+                targetLevel,
+                x,
+                y,
+                z,
+                successMessage,
+                true
+        );
+
+    }
+
+
+
+    /*
+     * rememberOrigin 为 true 时，成功传送后会把传送前的位置记为 /back 目标
+     */
+    static boolean teleport(
+
+            CommandSourceStack source,
+            ServerPlayer player,
+            ServerLevel targetLevel,
+
+            double x,
+            double y,
+            double z,
+
+            Component successMessage,
+            boolean rememberOrigin
+
+    ){
+
+
+        ResourceLocation originDimension =
+                player.serverLevel()
+                        .dimension()
+                        .location();
+
+        double originX = player.getX();
+        double originY = player.getY();
+        double originZ = player.getZ();
 
 
         if(!isValidPosition(x,y,z)){
@@ -166,6 +211,20 @@ public final class TeleportHelper {
 
 
             player.resetFallDistance();
+
+
+
+            if(rememberOrigin){
+
+                ModState.setBack(
+                        player,
+                        originDimension,
+                        originX,
+                        originY,
+                        originZ
+                );
+
+            }
 
 
 

@@ -1,0 +1,17 @@
+{
+    "command.onlytp.player_only": "只有玩家可以使用此指令",
+    "command.onlytp.invalid_position": "座標無效",
+    "command.onlytp.dimension_not_found": "維度不存在：%s",
+    "command.onlytp.cancelled": "傳送已被取消",
+    "command.onlytp.disabled": "管理員已停用你的 onlyTP 功能",
+    "command.onlytp.tpp.success": "已傳送至 %s",
+    "command.onlytp.manage.on": "已為 %s 啟用 onlyTP 功能",
+    "command.onlytp.manage.off": "已停用 %s 的 onlyTP 功能",
+    "command.onlytp.manage.player_not_found": "找不到玩家：%s（請檢查名稱，離線玩家可直接輸入 UUID）",
+    "command.onlytp.success": "已傳送至 %1$s %2$s %3$s（維度：%4$s）",
+    "command.onlytp.failed": "傳送失敗，請查看伺服器日誌",
+    "command.onlytp.grave.success": "已傳送至上次死亡地點",
+    "command.onlytp.grave.none": "沒有可用的死亡地點記錄",
+    "command.onlytp.back.success": "已返回傳送前的地點",
+    "command.onlytp.back.none": "沒有可返回的傳送記錄"
+}

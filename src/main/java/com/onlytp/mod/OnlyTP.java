@@ -1,6 +1,8 @@
 package com.onlytp.mod;
 
 
+import com.onlytp.mod.command.BackCommand;
+import com.onlytp.mod.command.GraveCommand;
 import com.onlytp.mod.command.ManageCommand;
 import com.onlytp.mod.command.ModState;
 import com.onlytp.mod.command.OTPCommand;
@@ -53,13 +55,41 @@ public class OnlyTP {
                     event.getDispatcher()
             );
 
+            GraveCommand.register(
+                    event.getDispatcher()
+            );
+
+            BackCommand.register(
+                    event.getDispatcher()
+            );
+
         }
 
 
 
 
         /*
-         * 重生或从末地返回后保留 /manage 的开关状态
+         * 玩家登录时迁移旧版存档中的禁用状态
+         */
+        @SubscribeEvent
+        public static void onPlayerLoggedIn(
+                PlayerEvent.PlayerLoggedInEvent event
+        ){
+
+            if(event.getEntity()
+                    instanceof ServerPlayer player){
+
+                ModState.migrateLegacy(player);
+
+            }
+
+        }
+
+
+
+
+        /*
+         * 重生或从末地返回后保留玩家数据，并在死亡重生时记录死亡地点
          */
         @SubscribeEvent
         public static void onPlayerClone(
@@ -77,6 +107,16 @@ public class OnlyTP {
                         original,
                         replacement
                 );
+
+
+                if(event.isWasDeath()){
+
+                    ModState.recordDeath(
+                            original,
+                            replacement
+                    );
+
+                }
 
             }
 

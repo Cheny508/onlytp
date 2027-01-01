@@ -7,6 +7,11 @@
     "command.onlytp.tpp.success": "Teleported to %s",
     "command.onlytp.manage.on": "Enabled onlyTP features for %s",
     "command.onlytp.manage.off": "Disabled onlyTP features for %s",
+    "command.onlytp.manage.player_not_found": "Player not found: %s (check the name, or provide the player's UUID)",
     "command.onlytp.success": "Teleported to %1$s %2$s %3$s in %4$s",
-    "command.onlytp.failed": "Teleport failed, see server log"
+    "command.onlytp.failed": "Teleport failed, see server log",
+    "command.onlytp.grave.success": "Teleported to your last death location",
+    "command.onlytp.grave.none": "No death location recorded",
+    "command.onlytp.back.success": "Returned to the location before the last teleport",
+    "command.onlytp.back.none": "No previous teleport location to return to"
 }
