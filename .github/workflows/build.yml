@@ -1,3 +1,4 @@
+
 name: Build and Release
 
 on:
@@ -20,10 +21,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -32,7 +33,7 @@ jobs:
       - name: Build with Gradle
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon build
+          ./gradlew --no-daemon --stacktrace --info build
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
