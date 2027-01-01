@@ -113,14 +113,25 @@ minecraft {
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 repositories {
-    // Put repositories for dependencies here
-    // ForgeGradle automatically adds the Forge maven and Maven Central for you
+    // Forge 官方仓库
+    maven {
+        name = 'MinecraftForge'
+        url = 'https://maven.minecraftforge.net/'
+    }
 
-    // If you have mod jar dependencies in ./libs, you can declare them as a repository like so.
-    // See https://docs.gradle.org/current/userguide/declaring_repositories.html#sub:flat_dir_resolver
-    // flatDir {
-    //     dir 'libs'
-    // }
+    // Forge 生态备用镜像
+    maven {
+        name = 'CreeperHost'
+        url = 'https://maven.creeperhost.net/'
+    }
+
+    // MCP Config 备用来源
+    maven {
+        name = 'NeoForgedMaven'
+        url = 'https://maven.neoforged.net/releases/'
+    }
+
+    mavenCentral()
 }
 
 dependencies {
